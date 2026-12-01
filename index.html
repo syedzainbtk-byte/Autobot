@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoLead Hub — Client Demo | MuninTek</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">MT</span>
+        <div>
+          <strong>AutoLead Hub</strong>
+          <span class="brand-sub">MuninTek demo · Phase 1</span>
+        </div>
+      </div>
+      <nav class="nav" id="mainNav">
+        <button type="button" class="nav-item active" data-view="dashboard">Dashboard</button>
+        <button type="button" class="nav-item" data-view="leads">Leads &amp; ads</button>
+        <button type="button" class="nav-item" data-view="inbox">Chat automation</button>
+        <button type="button" class="nav-item" data-view="inventory">Inventory</button>
+        <button type="button" class="nav-item" data-view="finance">Bank calculator</button>
+        <button type="button" class="nav-item" data-view="settings">Settings</button>
+        <a class="nav-item nav-item--link" href="chatbot.html" target="_blank" rel="noopener">Live AI chatbot ↗</a>
+      </nav>
+      <p class="sidebar-note">Prototype for showroom lead automation, calculators &amp; scalable follow-up.</p>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <span class="topbar-label">Showroom: <strong>Demo Motors</strong></span>
+        <div class="topbar-actions">
+          <span class="pill pill--live"><span class="dot"></span> Meta Lead Ads connected</span>
+          <span class="pill pill--wa">WhatsApp inbox</span>
+        </div>
+      </header>
+
+      <!-- Dashboard -->
+      <section class="view view--active" id="view-dashboard">
+        <h1>Today at a glance</h1>
+        <p class="lead">Priority: capture interested buyers first, fix missed replies, show stock without uploading every photo.</p>
+        <div class="stats">
+          <article class="stat">
+            <span class="stat-label">Total leads (30d)</span>
+            <span class="stat-value" id="statTotal">204</span>
+            <span class="stat-delta">From Facebook + walk-in forms</span>
+          </article>
+          <article class="stat stat--accent">
+            <span class="stat-label">Potential (hot)</span>
+            <span class="stat-value" id="statHot">47</span>
+            <span class="stat-delta">Asked price / finance / visit</span>
+          </article>
+          <article class="stat stat--warn">
+            <span class="stat-label">Was missed · now recovered</span>
+            <span class="stat-value" id="statRecovered">12</span>
+            <span class="stat-delta">Auto retry + alert rules</span>
+          </article>
+          <article class="stat">
+            <span class="stat-label">Visits booked</span>
+            <span class="stat-value">18</span>
+            <span class="stat-delta">This week</span>
+          </article>
+        </div>
+        <div class="grid-2">
+          <article class="panel">
+            <h2>Lead funnel</h2>
+            <div class="funnel">
+              <div class="funnel-row"><span>Ad click / form</span><strong>204</strong></div>
+              <div class="funnel-row"><span>Auto welcome + stock match</span><strong>178</strong></div>
+              <div class="funnel-row funnel-row--hot"><span>Marked potential</span><strong>47</strong></div>
+              <div class="funnel-row"><span>Finance quoted</span><strong>31</strong></div>
+              <div class="funnel-row"><span>Visit confirmed</span><strong>18</strong></div>
+            </div>
+          </article>
+          <article class="panel">
+            <h2>Chat insights (demo)</h2>
+            <ul class="insight-list" id="insightList"></ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- Leads -->
+      <section class="view" id="view-leads">
+        <h1>Leads from ads</h1>
+        <p class="lead">Separate <strong>potential</strong> vs <strong>casual</strong> — same view client asked for.</p>
+        <div class="toolbar">
+          <button type="button" class="btn btn--ghost filter-btn active" data-filter="all">All</button>
+          <button type="button" class="btn btn--ghost filter-btn" data-filter="hot">Potential</button>
+          <button type="button" class="btn btn--ghost filter-btn" data-filter="cold">Casual</button>
+          <button type="button" class="btn btn--primary" id="btnSimLead">Simulate new Facebook lead</button>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Source</th>
+                <th>Interest</th>
+                <th>Score</th>
+                <th>Status</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="leadsTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Chat -->
+      <section class="view" id="view-inbox">
+        <div class="inbox-layout">
+          <div class="panel panel--chat-list">
+            <h2>Conversations</h2>
+            <ul id="chatList"></ul>
+          </div>
+          <div class="panel panel--chat">
+            <h2>Automation preview</h2>
+            <p class="mode-line">Mode: <strong id="automationModeLabel">Rule-based</strong> · inventory from sheet/DB</p>
+            <div class="messages" id="messageArea"></div>
+            <form class="composer" id="customerForm">
+              <input type="text" id="customerInput" placeholder="Type as customer (e.g. Toyota Corolla 2022 price?)" autocomplete="off" />
+              <button type="submit" class="btn btn--primary">Send</button>
+            </form>
+            <div class="quick-replies" id="quickReplies"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Inventory -->
+      <section class="view" id="view-inventory">
+        <h1>Stock (light media)</h1>
+        <p class="lead">One hero image per unit — full gallery only when customer asks (saves upload time).</p>
+        <div class="inventory-grid" id="inventoryGrid"></div>
+      </section>
+
+      <!-- Finance -->
+      <section class="view" id="view-finance">
+        <h1>Bank / finance calculator</h1>
+        <p class="lead">Embed in chat or showroom tablet — capture interested customer after quote.</p>
+        <div class="grid-2 finance-grid">
+          <form class="panel" id="financeForm">
+            <label>Vehicle price (PKR)
+              <input type="number" id="vehiclePrice" value="4500000" min="100000" step="50000" />
+            </label>
+            <label>Down payment (PKR)
+              <input type="number" id="downPayment" value="900000" min="0" step="50000" />
+            </label>
+            <label>Tenure (months)
+              <input type="number" id="tenure" value="36" min="12" max="84" />
+            </label>
+            <label>Bank profile
+              <select id="bankProfile">
+                <option value="conv">Conventional · 18% p.a.</option>
+                <option value="islamic">Islamic · diminishing musharakah (demo)</option>
+              </select>
+            </label>
+            <label>Insurance / admin (%)
+              <input type="number" id="insurancePct" value="2.5" min="0" max="10" step="0.1" />
+            </label>
+            <button type="button" class="btn btn--primary" id="calcFinance">Calculate</button>
+          </form>
+          <article class="panel result-panel">
+            <h2>Customer quote</h2>
+            <dl class="result-dl" id="financeResult">
+              <dt>Financed amount</dt><dd>—</dd>
+              <dt>Monthly installment</dt><dd class="result-highlight">—</dd>
+              <dt>Total insurance (demo)</dt><dd>—</dd>
+              <dt>Round payment (nearest 500)</dt><dd>—</dd>
+            </dl>
+            <button type="button" class="btn btn--secondary" id="captureFinanceLead">Save as hot lead</button>
+          </article>
+        </div>
+      </section>
+
+      <!-- Settings -->
+      <section class="view" id="view-settings">
+        <h1>Deployment options</h1>
+        <div class="panel settings">
+          <p class="hint" id="aiStatus">Checking AI API…</p>
+          <label class="toggle-row">
+            <span>Use live AI (Groq / Ollama / Gemini)</span>
+            <input type="checkbox" id="toggleAi" />
+          </label>
+          <p class="hint">
+            <strong>Recommended (free):</strong>
+            <a href="https://console.groq.com/keys" target="_blank" rel="noopener">Groq API key</a>
+            → <code>AI_PROVIDER=groq</code> + <code>GROQ_API_KEY</code> in <code>.env</code><br />
+            Gemini 403? Use Groq or local <code>AI_PROVIDER=ollama</code> (<code>ollama pull llama3.2</code>)<br />
+            Run <code>python server.py</code>
+          </p>
+          <p class="hint">Off = rule-based replies only. On = real LLM with your stock list in context.</p>
+          <label class="toggle-row">
+            <span>Auto-retry if no reply in 5 min</span>
+            <input type="checkbox" id="toggleRetry" checked disabled />
+          </label>
+          <label class="toggle-row">
+            <span>Notify sales on “potential” keywords</span>
+            <input type="checkbox" id="toggleNotify" checked disabled />
+          </label>
+          <hr />
+          <p class="hint"><strong>Phase 1 scope (demo):</strong> Meta/WhatsApp webhook · rule bot · inventory API · 1–2 bank templates · admin dashboard.</p>
+          <p class="hint"><strong>Phase 2:</strong> International leads, deeper bank APIs, custom LLM training on your chat history.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

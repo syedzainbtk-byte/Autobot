@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d1f17" />
+  <title>Demo Motors — AI Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="chatbot.css?v=3" />
+</head>
+<body>
+  <div class="chat-app" id="chatApp">
+    <div class="lead-toast" id="leadToast" hidden>
+      <span class="lead-toast__icon" aria-hidden="true">★</span>
+      <div class="lead-toast__text">
+        <strong>Potential lead</strong>
+        <span>Flagged for sales dashboard</span>
+      </div>
+    </div>
+
+    <header class="chat-header">
+      <div class="chat-header__backdrop" aria-hidden="true"></div>
+      <a class="chat-header__back" href="index.html" title="Back to hub">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      </a>
+      <div class="chat-header__main">
+        <div class="chat-header__avatar-wrap">
+          <img class="chat-header__avatar" src="https://images.unsplash.com/photo-1489824910787-2440652e5f83?w=120&h=120&fit=crop&q=80" alt="" width="48" height="48" />
+          <span class="chat-header__pulse" id="statusPulse" data-state="checking"></span>
+        </div>
+        <div class="chat-header__info">
+          <h1>Demo Motors</h1>
+          <p id="waStatus" class="chat-header__status">Checking AI…</p>
+        </div>
+      </div>
+      <button type="button" class="chat-header__menu" id="btnClear" title="New conversation">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+      </button>
+    </header>
+
+    <section class="stock-rail" aria-label="Quick browse">
+      <p class="stock-rail__label">In stock — tap to ask</p>
+      <div class="stock-rail__scroll" id="stockRail"></div>
+    </section>
+
+    <main class="chat-thread" id="waMessages" role="log" aria-live="polite">
+      <div class="chat-day"><span>Today</span></div>
+    </main>
+
+    <button type="button" class="scroll-fab" id="scrollFab" hidden aria-label="Scroll to latest">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </button>
+
+    <footer class="chat-compose">
+      <motionwrap class="quick-chips" id="quickChips">
+        <button type="button" data-msg="Corolla ki price bata dein">Corolla price</button>
+        <button type="button" data-msg="Finance / installment options?">Finance</button>
+        <button type="button" data-msg="Kal showroom visit book karni hai">Book visit</button>
+        <button type="button" data-msg="Available stock list bhej dein">Stock list</button>
+      </motionwrap>
+      <form id="waForm" class="chat-form">
+        <label class="sr-only" for="waInput">Message</label>
+        <textarea id="waInput" rows="1" placeholder="Type in Urdu, English, or Roman Urdu…" autocomplete="off"></textarea>
+        <button type="submit" class="chat-send" aria-label="Send">
+          <svg class="chat-send__icon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+        </button>
+      </form>
+      <p class="chat-compose__hint">Live AI demo · prices from showroom inventory</p>
+    </footer>
+  </div>
+
+  <script src="chat-inventory.js?v=3"></script>
+  <script src="chatbot.js?v=3"></script>
+</body>
+</html>
